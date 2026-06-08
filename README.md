@@ -1,52 +1,191 @@
-# Welcome to your Expo app 👋
+# 📱 MyDigitalSchool - Stock Management App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Applicat Expo (React Native) pour la gestion multi-utilisateurs d'un stock de produits, avec authentification Supabase et gestion de trois rôles (Owner, Employee, Customer).
 
-## Get started
+## ✨ Fonctionnalités
 
-1. Install dependencies
+### 🔐 Authentification
+- ✅ Inscription avec choix de rôle
+- ✅ Connexion sécurisée
+- ✅ Gestion des sessions
+- ✅ Déconnexion
 
-   ```bash
-   npm install
-   ```
+### 👥 Rôles & Permissions
+- **Owner** 👨‍💼 : Accès complet, gestion du stock et des utilisateurs
+- **Employee** 👷 : Gestion du stock
+- **Customer** 👤 : Consultation du stock (lecture seule)
 
-2. Start the app
+### 📦 Gestion de Stock
+- ✅ Liste des produits avec quantités
+- ✅ Modifications de quantités (+/-)
+- ✅ Indicateurs de stock faible
+- ✅ Affichage des seuils
 
-   ```bash
-   npx expo start
-   ```
+### 🎨 Interface
+- ✅ Navigation par onglets (Tabs)
+- ✅ Thème clair/sombre automatique
+- ✅ Design responsive
 
-In the output, you'll find options to open the app in a
+## 🚀 Quick Start
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+### 1. Installation des dépendances
 
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### 2. Configuration Supabase
 
-### Other setup steps
+Créez un fichier `.env.local` à la racine:
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```env
+EXPO_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+EXPO_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+```
 
-## Learn more
+Obtenir vos clés: [Supabase Dashboard](https://supabase.com) > Settings > API
 
-To learn more about developing your project with Expo, look at the following resources:
+### 3. Configurer la Base de Données
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+1. Allez dans Supabase SQL Editor
+2. Exécutez le contenu de `database-schema.sql`
+3. Créez des utilisateurs de test dans Auth > Users
+
+### 4. Démarrer l'app
+
+```bash
+npm start
+```
+
+Puis choisissez votre plateforme:
+- **i** pour iOS
+- **a** pour Android  
+- **w** pour Web
+- Ou scannez le QR code avec Expo Go
+
+## 📁 Structure du Projet
+
+```
+src/
+├── app/
+│   ├── _layout.tsx           # Layout racine + auth control
+│   ├── auth/
+│   │   ├── _layout.tsx
+│   │   ├── login.tsx         # Écran connexion
+│   │   └── signup.tsx        # Écran inscription
+│   └── (tabs)/
+│       ├── _layout.tsx       # Navigation tabs
+│       ├── index.tsx         # Écran stock
+│       └── profile.tsx       # Écran profil
+├── components/
+│   ├── text-input.tsx        # Input réutilisable
+│   ├── themed-*.tsx          # Composants thématisés
+│   └── ...
+├── contexts/
+│   └── auth-context.tsx      # Gestion authentification
+├── services/
+│   └── supabase.ts           # Client Supabase
+└── constants/
+    └── theme.ts              # Thème & couleurs
+```
+
+## 🔧 Scripts
+
+```bash
+# Démarrage
+npm start
+
+# Reset du projet
+npm run reset-project
+
+# Android
+npm run android
+
+# iOS
+npm run ios
+
+# Web
+npm run web
+
+# Lint
+npm run lint
+```
+
+## 📖 Documentation
+
+- **[AUTH_SETUP.md](./AUTH_SETUP.md)** - Configuration détaillée de l'authentification
+- **[IMPLEMENTATION_GUIDE.md](./IMPLEMENTATION_GUIDE.md)** - Guide complet d'implémentation
+- **[database-schema.sql](./database-schema.sql)** - Script SQL pour la DB
+
+## 🧪 Utilisation
+
+### Écran de Login
+
+```
+1. Naviguez vers l'écran de connexion
+2. Entrez votre email et mot de passe
+3. Vous serez redirigé vers l'accueil du stock
+```
+
+### Écran d'Inscription
+
+```
+1. Cliquez sur "S'inscrire"
+2. Remplissez votre email
+3. Définissez un mot de passe
+4. Choisissez votre rôle
+5. Confirmez pour créer le compte
+```
+
+### Gestion du Stock
+
+- **Propriétaire/Employé** : Cliquez sur +/- pour modifier les quantités
+- **Client** : Consulter le stock en lecture seule
+
+### Profil
+
+- Consultez votre email et rôle
+- Accédez aux fonctions admin (si propriétaire)
+- Déconnectez-vous
+
+## 🔐 Sécurité
+
+- ✅ Row Level Security (RLS) activée
+- ✅ Authentification Supabase
+- ✅ Sessions persistantes
+- ✅ Clés API sécurisées
+
+## 🌐 Ressources
+
+- [Expo Docs](https://docs.expo.dev/versions/v55.0.0/)
+- [Supabase Auth](https://supabase.com/docs/guides/auth)
+- [Expo Router](https://expo.dev/docs/routing/introduction/)
+
+## 🐛 Troubleshooting
+
+**Erreur de connexion ?**
+→ Vérifiez `.env.local` et vos identifiants
+
+**Session non persistée ?**
+→ Vérifiez les cookies/localStorage du navigateur
+
+**Images non affichées ?**
+→ Créez le bucket `product-images` dans Supabase Storage
+
+## 📝 Notes
+
+- Expo Go sur LAN/IP (pas d'accès direct)
+- Compatible Web, iOS, Android
+- TypeScript + React 19
+- Responsive design
+
+## 🎉 Prêt à démarrer?
+
+```bash
+npm install && npm start
+```
+
+Bonne codification! 🚀
 
 ## Join the community
 
